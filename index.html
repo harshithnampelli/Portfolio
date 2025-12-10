@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Harshith Nampelli — Portfolio</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Portfolio of Harshith Nampelli — Java Developer & Full-Stack Engineer. Projects: WordCraft, Spotify Clone, Admin Dashboard, To-Do App, AWS Serverless Workflow."/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1:#020617;
+      --bg-2:#0f172a;
+      --card:#0b1220;
+      --accent:#38bdf8;
+      --accent2:#a855f7;
+      --accent3:#22c55e;
+      --muted:#9ca3af;
+      --text:#e6eef6;
+      --glass-border: rgba(148,163,184,0.35);
+      --radius-lg:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,sans-serif;
+      background: radial-gradient(circle at top,#1e293b 0,#020617 55%, #000 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px 18px;
+      line-height:1.5;
+    }
+
+    .page { max-width:1080px; margin:0 auto; }
+
+    .card {
+      background: linear-gradient(135deg, rgba(15,23,42,0.94), rgba(10,12,18,0.96));
+      border-radius:28px;
+      padding:28px;
+      border:1px solid var(--glass-border);
+      box-shadow: 0 24px 60px rgba(3,7,18,0.7);
+      backdrop-filter: blur(14px);
+    }
+
+    .top-pill{
+      display:inline-flex;align-items:center;gap:10px;padding:6px 14px;
+      border-radius:999px;background:radial-gradient(circle at top left, rgba(56,189,248,0.12), rgba(15,23,42,0.85));
+      border:1px solid rgba(148,163,184,0.45);color:var(--muted);font-size:13px;margin-bottom:18px
+    }
+    .pill-dot{
+      width:8px;height:8px;border-radius:999px;background:#22c55e;
+      box-shadow:0 0 0 5px rgba(34,197,94,0.14)
+    }
+
+    header{display:flex;flex-direction:column;gap:16px;margin-bottom:22px}
+    @media(min-width:768px){header{flex-direction:row;justify-content:space-between;align-items:center}}
+
+    .name h1{font-size:1.9rem;letter-spacing:0.02em;margin-bottom:6px}
+    .name .gradient {
+      background: linear-gradient(120deg, var(--accent), var(--accent2), var(--accent3));
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-weight:700;
+    }
+    .subtitle{color:var(--muted);max-width:560px;font-size:0.95rem}
+
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;
+      background:rgba(15,23,42,0.9);border:1px solid rgba(148,163,184,0.5);color:var(--muted)}
+
+    .contact{font-size:0.9rem;color:var(--muted);text-align:left}
+    @media(min-width:768px){.contact{text-align:right}}
+    .contact a{color:var(--accent);text-decoration:none}
+    .contact a:hover{text-decoration:underline}
+
+    .grid {display:grid;grid-template-columns:1fr;gap:20px;margin-top:18px}
+    @media(min-width:980px){.grid{grid-template-columns:1.6fr 1fr;align-items:start}}
+
+    .section{
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.12), rgba(15,23,42,0.96));
+      border-radius:18px;padding:16px;border:1px solid var(--glass-border)
+    }
+    .section.alt{
+      background: radial-gradient(circle at top right, rgba(168,85,247,0.09), rgba(15,23,42,0.96))
+    }
+
+    .section-title{font-size:0.82rem;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px}
+    .section-h{font-size:1.05rem;margin-bottom:8px}
+    .muted{color:var(--muted);font-size:0.92rem}
+
+    .skill-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .skill{
+      padding:6px 10px;border-radius:999px;background:rgba(15,23,42,0.9);
+      border:1px solid rgba(148,163,184,0.45);font-size:0.86rem;color:var(--muted)
+    }
+
+    .project{
+      border-radius:16px;padding:12px;border:1px solid rgba(148,163,184,0.42);
+      background:linear-gradient(135deg, rgba(15,23,42,0.96), rgba(10,12,18,0.92));margin-bottom:12px
+    }
+    .project h3{font-size:0.98rem;margin-bottom:4px}
+    .meta{font-size:0.77rem;color:var(--muted);margin-bottom:8px}
+
+    .bullets{list-style:none;padding-left:0;color:var(--muted);font-size:0.92rem}
+    .bullets li{position:relative;padding-left:16px;margin-bottom:6px}
+    .bullets li::before{
+      content:"";position:absolute;left:4px;top:0.7rem;width:6px;height:6px;
+      border-radius:999px;background:var(--accent)
+    }
+
+    .timeline-item{margin-bottom:10px}
+    .timeline-item h4{font-size:0.95rem;margin-bottom:4px}
+    .timeline-item .meta-small{font-size:0.8rem;color:var(--muted);margin-bottom:6px}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.82rem}
+
+    @media(max-width:420px){body{padding:18px} .card{padding:18px}}
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="top-pill">
+        <span class="pill-dot"></span>
+        <span>Open for Java / Full-Stack Internships</span>
+      </div>
+
+      <!-- HEADER -->
+      <header>
+        <div class="name">
+          <h1><span class="gradient">Harshith Nampelli</span></h1>
+          <p class="subtitle">
+            Final-year Computer Science Engineering student interested in Java development,
+            backend engineering, full-stack applications, and building real-world software that combines
+            efficient logic with clean UI/UX.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Full-Stack Development</span>
+          </div>
+        </div>
+
+        <div class="contact">
+          <strong>Contact</strong>
+          <div style="margin-top:8px">
+            <div>Email: <a href="mailto:harshithnampelli@gmail.com">harshithnampelli@gmail.com</a></div>
+            <div>LinkedIn: <a href="https://www.linkedin.com/in/harshith-nampelli-17261b301/" target="_blank">harshith-nampelli</a></div>
+            <div>Phone: +91 9505796381</div>
+            <div>Location: Hyderabad, India</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN GRID -->
+      <main class="grid">
+
+        <!-- LEFT COLUMN -->
+        <section>
+
+          <!-- ABOUT -->
+          <div class="section">
+            <div class="section-title">Overview</div>
+            <div class="section-h">About Me</div>
+            <p class="muted">
+              Final-year B.Tech student with a strong foundation in Java programming, Data Structures, and Object
+Oriented concepts. Skilled in JavaScript and MySQL, with a proven ability to analyze problems and
+develop logical, efficient solutions. Passionate about software development, with a keen interest in cloud
+technologies. Committed to continuous learning, applying technical knowledge to real-world challenges,
+and contributing meaningfully to impactful projects.
+            </p>
+
+            <!-- Tech Skills -->
+            <div style="margin-top:12px">
+              <div class="section-title">Technical Skills</div>
+              <div class="skill-grid">
+                <span class="skill">Java</span>
+                <span class="skill">Spring Boot</span>
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">React</span>
+                <span class="skill">MySQL</span>
+                <span class="skill">OOP</span>
+                <span class="skill">Data Structures & Algorithms</span>
+                <span class="skill">DBMS</span>
+                <span class="skill">Operating Systems</span>
+                <span class="skill">Bootstrap</span>
+              </div>
+            </div>
+
+            <!-- Soft Skills -->
+            <div style="margin-top:12px">
+              <div class="section-title">Soft Skills</div>
+              <div class="skill-grid">
+                <span class="skill">Problem Solving</span>
+                <span class="skill">Logical Reasoning</span>
+                <span class="skill">Communication</span>
+                <span class="skill">Team Collaboration</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- PROJECTS -->
+          <div class="section" style="margin-top:16px">
+            <div class="section-title">Work</div>
+            <div class="section-h">Projects</div>
+
+            <!-- WordCraft -->
+            <article class="project">
+              <h3>WordCraft — Full-Stack Word Unjumbling System</h3>
+              <div class="meta">2025 · Java, Spring Boot, HTML/CSS/JS</div>
+              <p class="muted">
+                A full-stack application that identifies meaningful English words from jumbled input 
+                by comparing sorted character sequences with a large dictionary dataset.
+              </p>
+              <ul class="bullets">
+                <li>Implemented sorted-letter matching for fast lookups.</li>
+                <li>Integrated 90,000+ English dictionary entries.</li>
+                <li>Modular backend with controller-service-repository structure.</li>
+                <li>Responsive UI with real-time AJAX communication.</li>
+              </ul>
+            </article>
+
+            <!-- Spotify Clone -->
+            <article class="project">
+              <h3>Spotify Clone — Front-End Music Player</h3>
+              <div class="meta">2025 · HTML, CSS, JavaScript</div>
+              <p class="muted">
+                A visually accurate replica of the Spotify interface featuring a custom-built audio 
+                player, interactive playlists, progress tracking, and responsive UI animations.
+              </p>
+              <ul class="bullets">
+                <li>Custom audio engine with play/pause/seek features.</li>
+                <li>Dynamic UI updates using pure JavaScript.</li>
+                <li>Lightweight, fully responsive interface.</li>
+              </ul>
+            </article>
+
+            <!-- Admin Dashboard -->
+            <article class="project">
+              <h3>Admin Dashboard (React)</h3>
+              <div class="meta">2024 · React, HTML, CSS</div>
+              <p class="muted">
+                A clean admin dashboard with reusable components and structured layouts for 
+                displaying user and analytics data.
+              </p>
+            </article>
+
+            <!-- To-do List -->
+            <article class="project">
+              <h3>To-Do List Web App</h3>
+              <div class="meta">2023 · JavaScript</div>
+              <p class="muted">
+                A simple productivity tool allowing users to add, delete, and manage daily tasks 
+                dynamically.
+              </p>
+            </article>
+
+            <!-- AWS -->
+            <article class="project">
+              <h3>Cloud-Based Task Workflow</h3>
+              <div class="meta">2024 · AWS Lambda, Step Functions</div>
+              <p class="muted">
+                Serverless workflow connecting AWS Lambda functions using Step Functions to handle 
+                purchase and refund logic.
+              </p>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- RIGHT COLUMN -->
+        <aside>
+
+          
+
+          <!-- EDUCATION -->
+          <div class="section alt" style="margin-top:16px">
+            <div class="section-title">Education</div>
+            <div class="section-h">Academics</div>
+
+            <div class="timeline-item">
+              <h4>B.Tech — Computer Science & Engineering</h4>
+              <div class="meta-small">KLH University · 2022 – 2026 · CGPA: 8.62/10</div>
+            </div>
+
+            <div class="timeline-item" style="margin-top:10px">
+              <h4>Intermediate — MPC</h4>
+              <div class="meta-small">Excellencia Jr College · 2020 – 2022 · 829/1000</div>
+            </div>
+
+            <div class="timeline-item" style="margin-top:10px">
+              <h4>CBSE — Class X</h4>
+              <div class="meta-small">BVB School · 2020 · 86%</div>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div class="section alt" style="margin-top:16px">
+            <div class="section-title">Courses</div>
+            <div class="muted">
+              <ul class="bullets" style="margin-top:6px">
+                <li>Sigma 3.0 — DSA + Web Development</li>
+                <li>Web Developer Bootcamp 2025 — Colt Steele</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interests -->
+          <div class="section alt" style="margin-top:16px">
+            <div class="section-title">Interests</div>
+            <p class="muted">Full-stack development, cloud architecture, UI design, problem-solving.</p>
+          </div>
+
+        </aside>
+
+      </main>
+
+      <footer>
+        <small>© <span id="year"></span> Harshith Nampelli • Built with Java & Full-Stack passion</small>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
